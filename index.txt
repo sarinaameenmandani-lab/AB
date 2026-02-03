@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💗</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #5b1b2d, #2b0f18);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  padding: 20px;
+}
+
+/* ===== Blurry Hearts ===== */
+.heart {
+  position: absolute;
+  bottom: -40px;
+  width: 18px;
+  height: 18px;
+  background: rgba(255, 105, 180, 0.7);
+  transform: rotate(45deg);
+  filter: blur(6px);
+  animation: floatUp linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: rgba(255, 105, 180, 0.7);
+  border-radius: 50%;
+}
+
+.heart::before { top: -9px; left: 0; }
+.heart::after { left: -9px; top: 0; }
+
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(45deg); opacity: 0.8; }
+  to { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+}
+
+/* ===== Main Box ===== */
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  padding: 40px 25px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 25px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 40px rgba(255, 105, 180, 0.25);
+  z-index: 2;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+  height: 110px;
+}
+
+/* ===== Buttons ===== */
+button {
+  padding: 16px 36px;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: #444;
+  color: white;
+  position: absolute;
+}
+
+.message {
+  margin-top: 20px;
+  font-size: 1rem;
+  min-height: 30px;
+}
+
+/* ===== Love Note ===== */
+.love-note {
+  font-size: clamp(1.05rem, 4vw, 1.3rem);
+  line-height: 1.7;
+}
+
+.love-note .title {
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Hearts Generator -->
+<script>
+for (let i = 0; i < 30; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = 6 + Math.random() * 8 + "s";
+  heart.style.opacity = Math.random();
+  document.body.appendChild(heart);
+}
+</script>
+
+<div class="container" id="mainBox">
+  <h1>
+    Will you be My Valentine Lovee? ❤️<br>
+    (Babygurll)
+  </h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const mainBox = document.getElementById("mainBox");
+
+const noMessages = [
+  "hahaha u wishh",
+  "wrong ans dumbass",
+  "oldieee, stop plating",
+  "babee 😭"
+];
+
+function moveNoButton() {
+  const box = mainBox.getBoundingClientRect();
+  const btn = noBtn.getBoundingClientRect();
+
+  const maxX = box.width - btn.width - 15;
+  const maxY = box.height - btn.height - 15;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+
+  message.textContent =
+    noMessages[Math.floor(Math.random() * noMessages.length)];
+}
+
+// Desktop
+noBtn.addEventListener("mouseenter", moveNoButton);
+
+// Mobile
+noBtn.addEventListener("touchstart", (e) => {
+  e.preventDefault(); // stop accidental click
+  moveNoButton();
+});
+
+yesBtn.addEventListener("click", () => {
+  mainBox.innerHTML = `
+    <div class="love-note">
+      <p class="title">💖 Happy 8 Months Lovee 💖</p>
+      <p>Thank you for ALWAYS being there, I Love U More than our Distance 😘</p>
+      <p>There's a reason u calll me INAA 😉</p>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
+
